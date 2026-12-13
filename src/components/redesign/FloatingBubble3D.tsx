@@ -79,7 +79,7 @@ export const FloatingBubble3D: React.FC<FloatingBubble3DProps> = ({
           bottom: '10%',
           right: '18%',
         }}
-        className="absolute rounded-full bg-[#FFE6A7]/55 -rotate-20 blur-[2px]"
+        className="absolute rounded-full bg-[#EBC28D]/55 -rotate-20 blur-[2px]"
       />
 
       {showPulseCore && (

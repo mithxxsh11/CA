@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MotionConfig } from 'framer-motion'
-import { IntroLoader } from './components/flow/IntroLoader'
+import { IntroLoader } from './components/redesign/IntroLoader'
 import { Navbar } from './components/redesign/Navbar'
 import { HeroSection } from './components/redesign/HeroSection'
 import { AboutSection } from './components/redesign/AboutSection'
@@ -19,10 +19,12 @@ export default function App() {
   const [modalOpen, setModalOpen] = useState(false)
   const [selectedCourse, setSelectedCourse] = useState('Spoken English & Communication Mastery')
 
+  const handleIntroComplete = () => {
+    setShowIntro(false)
+  }
+
   const handleOpenEnquire = (courseTitle?: string) => {
-    if (courseTitle) {
-      setSelectedCourse(courseTitle)
-    }
+    setSelectedCourse(courseTitle ?? 'Spoken English & Communication Mastery')
     setModalOpen(true)
   }
 
@@ -32,18 +34,21 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FFFCFA] text-[#171717] overflow-x-hidden">
+      <div className="relative min-h-screen bg-[#F4E2DA] text-[#1A161E] overflow-x-hidden">
+        {/* Global #F4E2DA Crumpled Paper Texture */}
+        <div aria-hidden="true" className="crumpled-paper-layer pointer-events-none fixed inset-0 z-0" />
+
         {/* Serene Scroll Progress Indicator */}
         <ScrollProgressBar />
 
         {/* Signature Multi-stage Intro Sequence */}
-        {showIntro && <IntroLoader onComplete={() => setShowIntro(false)} />}
+        {showIntro && <IntroLoader onComplete={handleIntroComplete} />}
 
         {/* Horizontal Sticky Navigation */}
         <Navbar onOpenEnquire={handleOpenEnquire} />
 
-        {/* Main Educational Single-Page Sections */}
-        <main id="main" className="relative z-10">
+        {/* Main Single-Page Experience */}
+        <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
           {/* 1. Hero Section */}
           <HeroSection onOpenEnquire={handleOpenEnquire} />
 
@@ -67,13 +72,14 @@ export default function App() {
         </main>
 
         {/* Minimalist Footer */}
-        <Footer />
+        <Footer onOpenEnquire={handleOpenEnquire} />
 
         {/* Quick Access Floating WhatsApp Button */}
         <FloatingWhatsApp />
 
         {/* Admissions Enquiry Modal */}
         <EnquiryModal
+          key={selectedCourse}
           isOpen={modalOpen}
           onClose={handleCloseEnquire}
           initialCourse={selectedCourse}

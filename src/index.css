@@ -1,28 +1,31 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-primary: #C94BD9;
-  --color-primary-deep: #A52ABF;
-  --color-primary-light: #F4C4F8;
-  --color-soft-pink: #F9D9F2;
-  --color-warm-cream: #FFF8F1;
-  --color-bg-light: #FFFCFA;
-  --color-accent-orange: #F2A12A;
-  --color-accent-orange-light: #FDE8CF;
-  --color-text-main: #171717;
-  --color-text-secondary: #737373;
-  --color-border-subtle: #F0E6EB;
+  /* Locked brand palette */
+  --color-primary: #D852CE;
+  --color-primary-deep: #B93BB0;
+  --color-primary-light: #F4C9F1;
+  --color-soft-pink: #F9E1F6;
+  --color-gold: #E0B070;
+  --color-gold-deep: #C9964F;
+  --color-gold-light: #EBC28D;
+  --color-warm-cream: #F4E2DA;
+  --color-bg-light: #F4E2DA;
+  --color-ink: #1A161E;
+  --color-muted: #6F6470;
+  --color-border-subtle: #E6CFC5;
 
   --font-sans: 'Inter Variable', 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Inter Variable', 'Manrope Variable', -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, Cambria, serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 86px;
-    background-color: #FFFCFA;
-    color: #171717;
+    scroll-padding-top: 96px;
+    background-color: #F4E2DA;
+    color: #1A161E;
     -webkit-text-size-adjust: 100%;
     overflow-x: hidden;
     width: 100%;
@@ -31,8 +34,8 @@
 
   body {
     margin: 0;
-    background-color: #FFFCFA;
-    color: #171717;
+    background-color: #F4E2DA;
+    color: #1A161E;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
@@ -56,6 +59,7 @@
 }
 
 @layer components {
+
   /* High-Contrast Purple & Radiant Golden Amber Gradient Text */
   .gradient-text {
     background: linear-gradient(120deg, #A52ABF 0%, #C94BD9 26%, #F2A12A 60%, #FFA929 80%, #A52ABF 100%);
@@ -77,10 +81,37 @@
 
   /* Warm ambient gradient background for Hero with enhanced golden glow */
   .bg-hero-glow {
-    background: radial-gradient(circle at 50% 20%, rgba(253, 232, 207, 0.55) 0%, rgba(249, 217, 242, 0.38) 35%, rgba(255, 248, 241, 0.75) 60%, rgba(255, 252, 250, 1) 100%);
+    background:
+      radial-gradient(circle at 50% 16%, rgba(242, 161, 42, 0.16) 0%, rgba(244, 226, 218, 0) 48%),
+      radial-gradient(circle at 14% 36%, rgba(216, 82, 206, 0.12) 0%, rgba(244, 226, 218, 0) 44%),
+      radial-gradient(circle at 86% 44%, rgba(255, 250, 246, 0.45) 0%, rgba(244, 226, 218, 0) 52%),
+      transparent;
   }
 
-  /* Soft, serene card hover transition with warm amber glow */
+  /* Tactile #F4E2DA Crumpled Paper Surface (pronounced folds & organic paper creases) */
+  .crumpled-paper-layer {
+    background-color: #F4E2DA;
+    background-image:
+      linear-gradient(126deg, rgba(255, 252, 249, 0.62) 0%, rgba(255, 252, 249, 0) 21%, rgba(176, 130, 110, 0.25) 21.6%, rgba(244, 226, 218, 0) 44%, rgba(255, 250, 246, 0.56) 44.5%, rgba(244, 226, 218, 0) 68%, rgba(170, 126, 106, 0.22) 68.5%, rgba(244, 226, 218, 0) 100%),
+      linear-gradient(46deg, rgba(172, 128, 108, 0.22) 0%, rgba(244, 226, 218, 0) 27%, rgba(255, 252, 248, 0.55) 27.6%, rgba(244, 226, 218, 0) 56%, rgba(168, 124, 104, 0.2) 56.5%, rgba(244, 226, 218, 0) 84%, rgba(255, 251, 247, 0.45) 84.5%, rgba(244, 226, 218, 0) 100%),
+      linear-gradient(164deg, rgba(255, 252, 248, 0.4) 0%, rgba(180, 135, 115, 0.16) 35%, rgba(255, 252, 248, 0.42) 65%, rgba(175, 130, 110, 0.18) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cfilter id='paperCrease' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.022' numOctaves='5' seed='11' result='folds'/%3E%3CfeDiffuseLighting in='folds' lighting-color='%23fff8f4' surfaceScale='5.4' result='litFolds'%3E%3CfeDistantLight azimuth='46' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='380' height='380' filter='url(%23paperCrease)' opacity='0.76'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='fiber'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23fiber)' opacity='0.11'/%3E%3C/svg%3E");
+    background-blend-mode: soft-light, overlay, multiply, multiply, multiply;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 380px 380px, 180px 180px;
+  }
+
+  /* Fine film grain for editorial depth */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
   .card-hover-effect {
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -108,6 +139,7 @@
       opacity: 0;
       transform: translateY(18px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -127,19 +159,25 @@
   }
 
   @keyframes gentleShimmer {
-    0%, 100% {
+
+    0%,
+    100% {
       background-position: 0% 50%;
     }
+
     50% {
       background-position: 100% 50%;
     }
   }
 
   @keyframes softBreath {
-    0%, 100% {
+
+    0%,
+    100% {
       transform: scale(1);
       opacity: 0.7;
     }
+
     50% {
       transform: scale(1.08);
       opacity: 0.95;
@@ -148,6 +186,52 @@
 
   .animate-soft-breath {
     animation: softBreath 7s ease-in-out infinite;
+  }
+
+  /* Echo the seahorse — a slow drift, never a bounce */
+  @keyframes mascotFloat {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes mascotBubble {
+
+    0%,
+    100% {
+      transform: translateY(2px);
+      opacity: 0.18;
+    }
+
+    50% {
+      transform: translateY(-5px);
+      opacity: 0.7;
+    }
+  }
+
+  .animate-mascot-float {
+    animation: mascotFloat 7s ease-in-out infinite;
+  }
+
+  .mascot-bubble {
+    animation: mascotBubble 4.5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-mascot-float,
+    .mascot-bubble,
+    .animate-soft-breath,
+    .gradient-text {
+      animation: none !important;
+    }
   }
 
   /* Enhanced Highly-Vibrant 3D Golden Amber Glass Sphere */

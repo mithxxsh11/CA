@@ -1,111 +1,176 @@
 import React from 'react'
-import { Award, UserCheck, Mic2, Heart, TrendingUp, Users } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Award, UserCheck, Mic2, Heart, TrendingUp, Users, ArrowUpRight } from 'lucide-react'
 import { FloatingBubble3D } from './FloatingBubble3D'
 import { PeacefulReveal, StaggerGrid, StaggerCard } from './MotionPrimitives'
+import { SeahorseMascot } from './SeahorseMascot'
 
 export const WhyChooseUsSection: React.FC = () => {
   const features = [
     {
       icon: Award,
-      title: 'Experienced Direct Mentorship',
+      title: 'Experienced direct mentorship',
       description:
-        'Personal guidance and constructive feedback directly from founder Chandni Galagali throughout your learning journey.',
-      iconBg: 'bg-gradient-to-tr from-[#A52ABF] to-[#C94BD9] text-white shadow-xs',
+        'Personal guidance and constructive feedback directly from founder Chandni Galagali throughout your journey.',
+      accent: 'purple',
     },
     {
       icon: UserCheck,
-      title: 'Student-Focused Learning',
+      title: 'Student-focused learning',
       description:
-        'Personalized coaching tailored to your individual speaking pace, professional background, and transformation goals.',
-      iconBg: 'bg-gradient-to-tr from-[#F2A12A] to-[#F59E0B] text-white shadow-xs',
+        'Personalised coaching tailored to your speaking pace, professional background and transformation goals.',
+      accent: 'gold',
     },
     {
       icon: Mic2,
-      title: 'Practical & Real-World Drills',
+      title: 'Practical, real-world drills',
       description:
-        '80% speaking practice, 20% theory. Engaging spontaneous drills, mock interviews, and live boardroom simulations.',
-      iconBg: 'bg-gradient-to-tr from-[#A52ABF] to-[#C94BD9] text-white shadow-xs',
+        '80% speaking practice, 20% theory — spontaneous drills, mock interviews and live boardroom simulations.',
+      accent: 'purple',
     },
     {
       icon: Heart,
-      title: 'Safe & Encouraging Environment',
+      title: 'Safe & encouraging space',
       description:
-        'A warm, non-judgmental space where hesitation is acknowledged and mistakes are embraced as natural learning milestones.',
-      iconBg: 'bg-gradient-to-tr from-[#F2A12A] to-[#F59E0B] text-white shadow-xs shadow-[#F2A12A]/25',
+        'A warm, non-judgmental room where hesitation is acknowledged and mistakes become learning milestones.',
+      accent: 'gold',
     },
     {
       icon: TrendingUp,
-      title: 'Measurable Confidence Growth',
+      title: 'Measurable confidence growth',
       description:
-        'Tangible improvements in thought-to-speech fluency, pronunciation clarity, assertive body language, and stage presence.',
-      iconBg: 'bg-gradient-to-tr from-[#A52ABF] to-[#C94BD9] text-white shadow-xs',
+        'Tangible progress in thought-to-speech fluency, pronunciation clarity and assertive body language.',
+      accent: 'purple',
     },
     {
       icon: Users,
-      title: 'Small Interactive Cohorts',
+      title: 'Small interactive cohorts',
       description:
-        'Strictly limited batch sizes so that every learner receives dedicated spotlight, personalized drills, and constructive feedback.',
-      iconBg: 'bg-gradient-to-tr from-[#F2A12A] to-[#F59E0B] text-white shadow-xs shadow-[#F2A12A]/25',
+        'Strictly limited batch sizes so every learner gets spotlight time, personal drills and real feedback.',
+      accent: 'gold',
     },
   ]
 
+  const steps = [
+    { k: 'Diagnose', v: 'We map your current speaking patterns and goals.' },
+    { k: 'Drill', v: 'Guided practice in real situations, with feedback.' },
+    { k: 'Deliver', v: 'You speak, present and lead with calm confidence.' },
+  ]
+
   return (
-    <section id="why-us" className="relative py-20 sm:py-28 bg-[#FFFCFA] border-t border-[#F0E6EB]/60 overflow-hidden">
-      {/* Background Floating 3D Amber Contrast Spheres */}
-      <div className="absolute top-16 right-8 hidden md:block pointer-events-none z-0">
-        <FloatingBubble3D size={94} variant="amber" driftY={16} driftX={6} duration={7.6} showPulseCore />
+    <section id="why-us" className="section-shell border-t border-[#DFC9BE]/70 bg-transparent">
+      <div className="pointer-events-none absolute top-16 right-8 z-0 hidden md:block">
+        <FloatingBubble3D size={90} variant="amber" driftY={16} driftX={6} duration={7.6} showPulseCore />
       </div>
-      <div className="absolute top-36 left-8 hidden lg:block pointer-events-none z-0">
-        <FloatingBubble3D size={48} variant="amber" driftY={12} driftX={-4} duration={6.8} delay={0.6} />
+      <div className="pointer-events-none absolute top-36 left-8 z-0 hidden lg:block">
+        <FloatingBubble3D size={46} variant="amber" driftY={12} driftX={-4} duration={6.8} delay={0.6} />
       </div>
-      <div className="absolute bottom-20 left-10 hidden md:block pointer-events-none z-0">
-        <FloatingBubble3D size={64} variant="amber" driftY={13} driftX={-5} duration={8.4} delay={0.5} />
+      <div className="pointer-events-none absolute bottom-20 left-10 z-0 hidden md:block">
+        <FloatingBubble3D size={62} variant="amber" driftY={13} driftX={-5} duration={8.4} delay={0.5} />
       </div>
-      <div className="absolute top-1/2 right-4 hidden lg:block pointer-events-none z-0">
-        <FloatingBubble3D size={36} variant="amber" driftY={10} driftX={4} duration={6.8} delay={1} />
+      <div className="pointer-events-none absolute top-8 right-3 z-0 md:hidden">
+        <FloatingBubble3D size={38} variant="amber" driftY={10} driftX={4} duration={7} opacity={0.85} />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <PeacefulReveal className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDE8CF] border border-[#F2A12A]/40 text-xs font-bold text-[#c27511] mb-4 shadow-2xs">
-            <span>OUR CORE ADVANTAGE</span>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <PeacefulReveal className="mx-auto mb-10 max-w-3xl text-center sm:mb-16">
+          <div className="eyebrow mb-4">
+            <span>Our core advantage</span>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#171717] tracking-tight mb-4">
-            Why Choose CHANDNI’S Academy?
+          <h2 className="mb-4 text-3xl font-bold tracking-tight text-[#1A161E] sm:text-4xl md:text-5xl">
+            Why Choose <span className="gradient-text">Chandni’s Academy?</span>
           </h2>
-
-          <p className="text-base sm:text-lg text-[#737373] leading-relaxed">
-            A safe, encouraging space dedicated to your personal, spoken, and professional evolution.
+          <p className="text-sm leading-relaxed text-[#6F6470] sm:text-lg">
+            A safe, encouraging space dedicated to your personal, spoken and professional evolution.
           </p>
         </PeacefulReveal>
 
-        {/* 6 Feature Cards Grid */}
-        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" staggerDelay={0.08}>
-          {features.map((item) => {
+        <StaggerGrid className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6" staggerDelay={0.07}>
+          {features.map((item, idx) => {
             const Icon = item.icon
+            const isGold = item.accent === 'gold'
             return (
               <StaggerCard key={item.title}>
-                <div className="h-full bg-white rounded-3xl p-6 sm:p-8 border border-[#F0E6EB] card-hover-effect flex flex-col justify-start group">
+                <div className="card-hover-effect group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#EEE0E8] bg-white p-6 sm:p-7">
+                  <span className="absolute right-5 top-5 font-serif text-4xl italic leading-none text-[#EEE0E8] transition-colors duration-300 group-hover:text-[#F4C9F1]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+
                   <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${item.iconBg}`}
+                    className={`mb-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${
+                      isGold
+                        ? 'bg-gradient-to-tr from-[#E0B070] to-[#C9964F] text-white shadow-md shadow-[#E0B070]/30'
+                        : 'bg-gradient-to-tr from-[#D852CE] to-[#B93BB0] text-white shadow-md shadow-[#D852CE]/25'
+                    }`}
                   >
-                    <Icon className="w-6 h-6" />
+                    <Icon className="h-6 w-6" />
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-[#171717] mb-2.5">
-                    {item.title}
-                  </h3>
+                  <h3 className="mb-2.5 pr-8 text-lg font-bold text-[#1A161E] sm:text-xl">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-[#6F6470]">{item.description}</p>
 
-                  <p className="text-sm text-[#737373] leading-relaxed">
-                    {item.description}
-                  </p>
+                  <span className={`mt-5 h-px w-10 transition-all duration-300 group-hover:w-16 ${isGold ? 'bg-[#E0B070]' : 'bg-[#D852CE]'}`} />
                 </div>
               </StaggerCard>
             )
           })}
         </StaggerGrid>
+
+        {/* Method band */}
+        <PeacefulReveal delay={0.12} className="mt-10 sm:mt-14">
+          <div className="relative overflow-hidden rounded-3xl border border-[#EEE0E8] bg-white p-6 shadow-[0_30px_70px_-50px_rgba(26,22,30,0.5)] sm:p-8">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#F9E1F6]/70 blur-2xl" />
+            <div className="relative grid gap-8 lg:grid-cols-[1.05fr_1.4fr] lg:items-center">
+              <div>
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#C9964F]">The method</p>
+                <h3 className="text-2xl font-bold tracking-tight text-[#1A161E] sm:text-3xl">
+                  Practice-first, theory-second.
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#6F6470]">
+                  Every session is built around speaking out loud. You learn by doing — with focused feedback after
+                  each attempt.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAEBDD] px-3 py-1 text-xs font-semibold text-[#A9743A]">
+                    80% practice
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F9E1F6] px-3 py-1 text-xs font-semibold text-[#B93BB0]">
+                    20% theory
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6F6470]">
+                    <SeahorseMascot size={32} decorative /> Practice makes instinct
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-5 h-2.5 overflow-hidden rounded-full bg-[#F9E1F6]">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: '80%' }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full rounded-full bg-gradient-to-r from-[#D852CE] to-[#E0B070]"
+                  />
+                </div>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {steps.map((s, i) => (
+                    <div key={s.k} className="relative rounded-2xl border border-[#EEE0E8] bg-[#FDF6F7] p-4">
+                      <div className="mb-2 flex items-center justify-between">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1A161E] text-[10px] font-bold text-white">
+                          {i + 1}
+                        </span>
+                        {i < 2 && <ArrowUpRight className="h-3.5 w-3.5 text-[#E0B070]" />}
+                      </div>
+                      <p className="text-sm font-bold text-[#1A161E]">{s.k}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#6F6470]">{s.v}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </PeacefulReveal>
       </div>
     </section>
   )
